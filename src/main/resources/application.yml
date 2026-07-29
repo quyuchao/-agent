@@ -1,0 +1,73 @@
+﻿spring:
+  application:
+    name: q-ai-agent
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.mcp.client.common.autoconfigure.McpClientAutoConfiguration
+      - org.springframework.ai.mcp.client.common.autoconfigure.McpToolCallbackAutoConfiguration
+      - org.springframework.ai.mcp.client.common.autoconfigure.annotations.McpClientAnnotationScannerAutoConfiguration
+      - org.springframework.ai.mcp.client.httpclient.autoconfigure.SseHttpClientTransportAutoConfiguration
+      - org.springframework.ai.mcp.client.httpclient.autoconfigure.StreamableHttpHttpClientTransportAutoConfiguration
+      - org.springframework.ai.mcp.client.stdio.autoconfigure.StdioTransportAutoConfiguration
+      - org.springframework.ai.model.ollama.autoconfigure.OllamaChatAutoConfiguratio
+      - org.springframework.ai.model.ollama.autoconfigure.OllamaEmbeddingAutoConfiguration
+  # PgVector 数据库配置（阿里云PostgreSQL）
+  datasource:
+    url: jdbc:postgresql://${PG_HOST:localhost}:${PG_PORT:5432}/${PG_DATABASE:q_my_ai_sql}
+    username: ${PG_USERNAME:your-username}
+    password: ${PG_PASSWORD:your-password}
+    driver-class-name: org.postgresql.Driver
+  ai:
+    openai:
+      api-key: ${DEEPSEEK_API_KEY:your-deepseek-api-key}
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-v4-pro
+
+  vectorstore:
+    pgvector:
+      index-type: HNSW
+      dimensions: 1024
+      distance-type: COSINE_DISTANCE
+      max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+server:
+  port: ${SERVER_PORT:8123}
+  servlet:
+    context-path: /api
+# springdoc-openapi config
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.qyc.qaiagent.controller
+# knife4j config
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+# searchAPI（注册获取: https://www.searchapi.io/）
+search-api:
+  api-key: ${SEARCH_API_KEY:your-searchapi-key}
+# 淇敼鏃ュ織绾у埆锛屾煡鐪?Spring AI 鏇村璋冪敤缁嗚妭
+logging:
+  level:
+    org.springframework.ai: DEBUG
+
+# Actuator 閰嶇疆
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+

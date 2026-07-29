@@ -1,0 +1,299 @@
+// ==================== 科技未来风 - 色彩系统 ====================
+
+// 主色调 - 科技蓝渐变
+$primary-color: #1677FF;
+$primary-gradient-start: #1677FF;
+$primary-gradient-end: #36D1DC;
+$primary-dark: #0052D9;
+$primary-light: #E6F4FF;
+$primary-glow: rgba(54, 209, 220, 0.3);
+
+// 功能色
+$success-color: #00B42A;
+$success-light: rgba(0, 180, 42, 0.1);
+$warning-color: #FF7D00;
+$warning-light: rgba(255, 125, 0, 0.1);
+$error-color: #F53F3F;
+$error-light: rgba(245, 63, 63, 0.1);
+$info-color: #86909C;
+
+// 中性色
+$text-primary: #1D2129;
+$text-secondary: #4E5969;
+$text-tertiary: #86909C;
+$text-placeholder: #C9CDD4;
+$text-disabled: #C9CDD4;
+
+$bg-color: #F7F8FA;
+$bg-white: #FFFFFF;
+$bg-light: #F2F3F5;
+$bg-grey: #E5E6EB;
+
+$border-color: #E5E6EB;
+$border-light: #F2F3F5;
+
+// 玻璃拟态
+$glass-bg: rgba(255, 255, 255, 0.7);
+$glass-border: rgba(255, 255, 255, 0.4);
+$glass-shadow: rgba(0, 0, 0, 0.06);
+
+// ==================== 间距系统 (8rpx基准) ====================
+
+$spacing-xs: 4rpx;
+$spacing-sm: 8rpx;
+$spacing-md: 12rpx;
+$spacing-lg: 16rpx;
+$spacing-xl: 24rpx;
+$spacing-xxl: 32rpx;
+$spacing-xxxl: 48rpx;
+
+// ==================== 圆角系统 ====================
+
+$radius-sm: 8rpx;
+$radius-md: 12rpx;
+$radius-lg: 16rpx;
+$radius-xl: 20rpx;
+$radius-xxl: 24rpx;
+$radius-xxxl: 32rpx;
+$radius-full: 9999rpx;
+
+// ==================== 阴影系统 ====================
+
+$shadow-xs: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+$shadow-sm: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+$shadow-md: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+$shadow-lg: 0 12rpx 32rpx rgba(0, 0, 0, 0.1);
+$shadow-primary: 0 8rpx 24rpx rgba(22, 119, 255, 0.3);
+$shadow-glow: 0 0 24rpx rgba(54, 209, 220, 0.3);
+
+// ==================== 字体系统 ====================
+
+$font-size-xxxl: 48rpx;
+$font-size-xxl: 40rpx;
+$font-size-xl: 36rpx;
+$font-size-lg: 32rpx;
+$font-size-md: 28rpx;
+$font-size-sm: 24rpx;
+$font-size-xs: 20rpx;
+
+$font-weight-bold: 700;
+$font-weight-semibold: 600;
+$font-weight-medium: 500;
+$font-weight-regular: 400;
+
+// ==================== 响应式 ====================
+
+$safe-area-bottom: env(safe-area-inset-bottom);
+$status-bar-height: var(--status-bar-height, 20px);
+
+// ==================== Mixins - 布局 ====================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@mixin flex-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+// ==================== Mixins - 渐变 ====================
+
+@mixin gradient-primary {
+  background: linear-gradient(135deg, $primary-gradient-start 0%, $primary-gradient-end 100%);
+}
+
+@mixin gradient-primary-vertical {
+  background: linear-gradient(180deg, $primary-gradient-start 0%, $primary-gradient-end 100%);
+}
+
+@mixin gradient-flow {
+  background: linear-gradient(135deg, $primary-gradient-start 0%, $primary-gradient-end 50%, $primary-gradient-start 100%);
+  background-size: 200% 200%;
+  animation: gradientFlow 3s ease infinite;
+}
+
+// ==================== Mixins - 玻璃拟态 ====================
+
+@mixin glass-card {
+  background: $glass-bg;
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border: 1px solid $glass-border;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+}
+
+@mixin glass-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: $radius-lg;
+}
+
+// ==================== Mixins - 按钮 ====================
+
+@mixin btn-primary {
+  @include gradient-primary;
+  color: #ffffff;
+  border-radius: $radius-xxl;
+  padding: 16rpx 40rpx;
+  font-weight: $font-weight-semibold;
+  box-shadow: $shadow-primary;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 4rpx 12rpx rgba(22, 119, 255, 0.2);
+  }
+}
+
+@mixin btn-secondary {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: $primary-color;
+  border-radius: $radius-xxl;
+  padding: 16rpx 40rpx;
+  font-weight: $font-weight-medium;
+  transition: all 0.3s ease;
+}
+
+@mixin btn-ghost {
+  background: transparent;
+  color: $primary-color;
+  border: 1px solid rgba(22, 119, 255, 0.3);
+  border-radius: $radius-xxl;
+  padding: 16rpx 40rpx;
+  font-weight: $font-weight-medium;
+  transition: all 0.3s ease;
+}
+
+// ==================== Mixins - 卡片 ====================
+
+@mixin card {
+  background: $bg-white;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+  padding: $spacing-xl;
+}
+
+@mixin card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:active {
+    transform: translateY(-4rpx);
+    box-shadow: $shadow-md;
+  }
+}
+
+// ==================== Mixins - 输入框 ====================
+
+@mixin input-field {
+  height: 88rpx;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10rpx);
+  -webkit-backdrop-filter: blur(10rpx);
+  border: 1px solid rgba(22, 119, 255, 0.2);
+  border-radius: $radius-lg;
+  padding: 0 $spacing-xl;
+  font-size: $font-size-md;
+  color: $text-primary;
+  transition: all 0.3s ease;
+  
+  &:focus {
+    border-color: $primary-color;
+    box-shadow: 0 0 0 6rpx rgba(22, 119, 255, 0.1);
+  }
+}
+
+// ==================== Mixins - 文字省略 ====================
+
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin multi-ellipsis($lines: 2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+}
+
+// ==================== Mixins - 过渡动画 ====================
+
+@mixin transition($property: all, $duration: 0.3s, $function: cubic-bezier(0.4, 0, 0.2, 1)) {
+  transition: $property $duration $function;
+}
+
+@mixin transition-slow {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@mixin transition-fast {
+  transition: all 0.2s ease-out;
+}
+
+// ==================== Mixins - 头发线 ====================
+
+@mixin hairline {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: $border-light;
+  transform: scaleY(0.5);
+}
+
+// ==================== Mixins - 效果 ====================
+
+@mixin glow-effect {
+  box-shadow: $shadow-glow;
+}
+
+@mixin glow-border {
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -2rpx;
+    border-radius: inherit;
+    padding: 2rpx;
+    background: linear-gradient(135deg, $primary-gradient-start, $primary-gradient-end);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+// @keyframes 已移至 src/uni.scss 全局样式文件，避免通过 additionalData 重复注入到每个组件
