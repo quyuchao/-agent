@@ -9,6 +9,9 @@ tmp/
 .env.*
 !env.example
 
+# 本地上传手册（仅本地保留）
+docs/github-upload-guide.md
+
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
